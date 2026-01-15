@@ -1,0 +1,165 @@
+@charset "utf-8";
+/****************************
+* ページ共通
+*****************************/
+* {
+  box-sizing: border-box; /* padding・borderを含めて要素サイズを計算 */
+}
+
+body {
+  margin: 0; /* ブラウザ標準の余白を削除 */
+}
+
+/********************
+* ヘッダー
+*********************/
+header {
+  width: 100%; /* 横幅を画面いっぱいに */
+  height: 450px; /* ヘッダーの高さを固定 */
+  background: url("https://placehold.jp/1440x450.png") center / cover no-repeat; /* 背景画像を中央配置・全体表示・繰り返しなし */
+  display: flex; /* 子要素をフレックスボックスで配置 */
+  justify-content: center; /* 水平方向に中央揃え */
+  align-items: center; /* 垂直方向に中央揃え */
+}
+h1 {
+  color: #fff; /* 文字色を白に */
+  text-transform: uppercase; /* 英字をすべて大文字に変換 */
+  font-size: 32px; /* 文字サイズ */
+  padding: 12px 24px; /* 内側余白（上下 左右） */
+  border: 2px solid #fff; /* 白色の枠線 */
+}
+/********************
+* メイン
+*********************/
+main {
+  padding: 100px 0; /* 上下に余白を設定 */
+}
+
+/********************
+* フッター
+*********************/
+footer {
+  display: flex; /* フレックスボックスで配置 */
+  justify-content: center; /* 水平方向に中央揃え */
+  align-items: center; /* 垂直方向に中央揃え */
+  width: 100%; /* 横幅を画面いっぱいに */
+  height: 80px; /* フッターの高さ */
+  background: #333; /* 背景色を濃いグレーに */
+}
+.copyright {
+  font-size: 14px; /* 文字サイズ */
+  color: #fff; /* 文字色を白に */
+}
+
+/********************
+* フォーム
+*********************/
+form {
+  /* グレーのエリアの全体幅 */
+  width: 1000px; /* フォーム全体の横幅 */
+  max-width: 100%; /* 画面幅を超えないよう制限 */
+  /* 左右余白 = (項目<250px>＋ 入力欄<500px>) / 2 */
+  padding: 80px 125px; /* 内側余白（上下 左右） */
+  margin: auto; /* 左右中央揃え */
+  background: #f4f4f4; /* 背景色を薄いグレーに */
+}
+
+/*** 項目 ***/
+.form-item {
+  display: flex; /* 横並びレイアウト */
+  align-items: center; /* 垂直方向に中央揃え */
+}
+.form-item + .form-item {
+  margin-top: 40px; /* 項目同士の縦間隔 */
+}
+/* 見出し */
+.form-heading {
+  width: 250px; /* 見出しの固定幅 */
+  font-weight: bold; /* 太字 */
+  margin: 0; /* 余白をリセット */
+}
+/* 必須 */
+.require {
+  color: #fff; /* 文字色を白に */
+  background: #ed2424; /* 背景色を赤に */
+  font-weight: normal; /* 太さを通常に */
+  padding: 4px 8px; /* 内側余白 */
+  display: inline-block; /* 幅・高さを持たせる */
+  font-size: 14px; /* 文字サイズ */
+  margin-left: 16px; /* 左側余白 */
+}
+/* 入力欄（１行） */
+input {
+  width: 400px; /* 入力欄の横幅 */
+  max-width: 100%; /* 画面幅を超えないよう制限 */
+  padding: 8px; /* 内側余白 */
+  border: none; /* 枠線を消す */
+  font-size: 16px; /* 文字サイズ */
+  line-height: 1.0; /* 行間 */
+}
+/* 入力欄（複数行） */
+textarea {
+  width: 500px; /* 横幅 */
+  max-width: 100%; /* 画面幅を超えないよう制限 */
+  min-height: 300px; /* 最低高さ */
+  padding: 8px; /* 内側余白 */
+  border: none; /* 枠線を消す */
+  font-size: 16px; /* 文字サイズ */
+  line-height: 1.6; /* 行間 */
+  resize: vertical; /* 縦方向のみリサイズ可能 */
+}
+#contact-content p {
+  align-self: baseline; /* フレックス内で上端揃え */
+}
+/* ボタン（共通） */
+.btn-area {
+  margin-top: 80px; /* 上の余白 */
+  display: flex; /* 横並び */
+  justify-content: center; /* 中央揃え */
+}
+button {
+  padding: 16px 32px; /* 内側余白 */
+  color: #fff; /* 文字色を白に */
+  font-size: 16px; /* 文字サイズ */
+  border: none; /* 枠線を消す */
+}
+/* ボタン（確認） */
+#btn_confirm {
+  background: #999; /* 背景色をグレーに */
+}
+
+/****************************
+* confirm.html（確認画面）
+*****************************/
+
+/* 入力済みエリア */
+.form-entered {
+  width: 500px; /* 横幅 */
+  max-width: 100%; /* 画面幅を超えないよう制限 */
+}
+/* ボタン（確認ページ） */
+#confirm .btn-area {
+  gap: 40px; /* ボタン間の間隔 */
+}
+/* ボタン（戻る） */
+#btn_back {
+  background: #666; /* 背景色を濃いグレーに */
+}
+/* ボタン（送信） */
+#btn_submit {
+  background: #222; /* 背景色をさらに濃く */
+}
+
+/****************************
+* complete.html（送信完了）
+*****************************/
+#complete main {
+  display: flex; /* フレックスボックス */
+  flex-direction: column; /* 縦並び */
+  align-items: center; /* 横方向中央揃え */
+  min-height: calc(100vh - 450px - 80px); /* 画面高からヘッダー・フッターを除いた最小高さ */
+}
+/* ボタン（ホーム） */
+#btn_home {
+  background: #999; /* 背景色をグレーに */
+}
